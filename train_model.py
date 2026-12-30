@@ -21,7 +21,7 @@ df = df.dropna() # Nans appear because the last N rows can't shift forward since
 
 X = df[['cpu_percent', 'ram_percent', 'cpu_rolling_avg', 'cpu_trend']]
 y = df['target_cpu']
-X_train,X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=8)
+X_train,X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, shuffle=False)
 
 # Fit model
 model = LinearRegression()
